@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Dani 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1a0020, #2b0033, #000);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+/* Estrellas */
+.estrella {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: parpadeo 2s infinite ease-in-out;
+}
+@keyframes parpadeo {
+    0%,100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* Título */
+.glow-title {
+    font-family: 'Parisienne', cursive;
+    margin-top: 40px;
+    font-size: 4rem;
+    color: #ffb7e6;
+    text-shadow: 0 0 25px #ff4fa3, 0 0 50px #ff8ac6;
+    animation: pulse 4s infinite ease-in-out;
+}
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+/* Carta / pergamino */
+.carta {
+    width: 85%;
+    margin: 30px auto;
+    font-size: 1.4rem;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,180,220,0.4);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: inset 0 0 40px rgba(255,120,200,0.2),
+                0 0 30px rgba(255,140,210,0.4);
+    font-family: 'Parisienne', cursive;
+    line-height: 1.9;
+}
+
+/* Firma */
+.firma {
+    margin-top: 25px;
+    font-family: 'Parisienne', cursive;
+    font-size: 2.2rem;
+    opacity: 0.9;
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    color: #ff9ad9;
+    font-size: 24px;
+    animation: float 3s ease-out forwards;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px #ff5fc1);
+}
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-160px) scale(2); opacity: 0; }
+}
+
+/* Botón */
+.boton-amor {
+    margin-top: 20px;
+    padding: 15px 32px;
+    background: #ff4fa3;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff70c3;
+    transition: 0.3s;
+}
+.boton-amor:hover {
+    transform: scale(1.1);
+    background: #ff86d0;
+    box-shadow: 0 0 35px #ffa7e4;
+}
+
+footer {
+    margin-top: 50px;
+    opacity: 0.8;
+    font-family: 'Parisienne';
+    padding-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3fd414dd2d.mp3?filename=romantic-piano-112199.mp3">
+</audio>
+
+<!-- Estrellas generadas -->
+<script>
+for (let i = 0; i < 60; i++) {
+    const star = document.createElement("div");
+    star.className = "estrella";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = (Math.random() * 2) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+<h1 class="glow-title">Para mi Dani 💗</h1>
+
+<div class="carta">
+    Mi amor…<br><br>
+    Cada día contigo es un regalo que atesoro en lo más hermoso de mi corazón.<br>
+    Tu voz calma mi alma, tu sonrisa ilumina mi mundo,<br>
+    y tu presencia hace que todo tenga sentido.<br><br>
+    Eres mi luz, mi paz, mi motivo…<br>
+    y la historia más bonita que la vida me ha permitido vivir.💞
+</div>
+
+<button class="boton-amor" onclick="revelarAmor()">
+    💗 Toca aquí 💗
+</button>
+
+<div class="firma">Por siempre seré tuyo ✨</div>
+
+<footer></footer>
+
+<script>
+/* Corazones al tocar */
+function createHeart(x, y) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = x + "px";
+    h.style.top = y + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2500);
+}
+
+/* Mensajes románticos */
+const mensajes = [
+    "💖","✨","💞","💘","🫶🏻","😘","💗"
+];
+
+function mostrarMensaje(x, y) {
+    const msg = document.createElement("div");
+    msg.style.position = "absolute";
+    msg.style.left = x + "px";
+    msg.style.top = y + "px";
+    msg.style.transform = "translate(-50%, -50%)";
+    msg.style.color = "#ffb7e6";
+    msg.style.fontFamily = "Parisienne";
+    msg.style.fontSize = "1.9rem";
+    msg.style.textShadow = "0 0 10px #ff4fa3";
+    msg.style.transition = "opacity 2s, transform 2s";
+    msg.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+        msg.style.opacity = 0;
+        msg.style.transform = "translate(-50%, -80%)";
+    }, 50);
+
+    setTimeout(() => msg.remove(), 2500);
+}
+
+/* Evento general */
+function touch(e) {
+    const t = e.touches ? e.touches[0] : e;
+    createHeart(t.clientX, t.clientY);
+    mostrarMensaje(t.clientX, t.clientY);
+}
+document.addEventListener("click", touch);
+document.addEventListener("touchstart", touch);
+
+/* Lucecitas */
+document.addEventListener("mousemove", (e) => {
+    const luz = document.createElement("div");
+    luz.style.position = "absolute";
+    luz.style.width = "10px";
+    luz.style.height = "10px";
+    luz.style.borderRadius = "50%";
+    luz.style.background = "rgba(255,150,220,0.7)";
+    luz.style.left = e.clientX + "px";
+    luz.style.top = e.clientY + "px";
+    luz.style.filter = "blur(4px)";
+    luz.style.pointerEvents = "none";
+    luz.style.transition = "opacity .7s";
+
+    document.body.appendChild(luz);
+    setTimeout(() => luz.style.opacity = 0, 20);
+    setTimeout(() => luz.remove(), 700);
+});
+
+/* Mensaje secreto */
+function revelarAmor() {
+    const box = document.createElement("div");
+    box.style.position = "fixed";
+    box.style.left = "50%";
+    box.style.top = "50%";
+    box.style.transform = "translate(-50%, -50%)";
+    box.style.padding = "25px";
+    box.style.background = "rgba(255,255,255,0.15)";
+    box.style.borderRadius = "20px";
+    box.style.fontFamily = "Parisienne";
+    box.style.fontSize = "2rem";
+    box.style.color = "#ffb7e6";
+    box.style.textShadow = "0 0 12px #ff5fb4";
+    box.style.backdropFilter = "blur(6px)";
+    box.textContent = "Mi corazón es completamente tuyo 💗✨";
+
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
